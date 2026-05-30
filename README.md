@@ -1,5 +1,5 @@
 # BidForge AI 🚀
-BidForge is an AI-powered Request for Proposal (RFP) and Bid Automation system. It streamlines the creation of sales bids, proposals, and compliance checks by leveraging LLM capability (OpenAI) and a Retrieval-Augmented Generation (RAG) knowledge base. 
+BidForge is an AI-powered Request for Proposal (RFP) and Bid Automation system. It streamlines the creation of sales bids, proposals, and compliance checks by leveraging LLM capability (OpenAI + Mistral AI fallback) and a Retrieval-Augmented Generation (RAG) knowledge base. 
 ---
 ## 🌟 Key Features
 *   **RFP Document Ingestion**: Upload RFPs in PDF or DOCX format. The system automatically parses requirements and stores them.
@@ -31,8 +31,9 @@ BidForge/
 *   **Backend**: FastAPI, Uvicorn, SQLAlchemy
 *   **Database**: PostgreSQL / SQLite
 *   **Vector Search (RAG)**: Chroma DB
-*   **LLM Integration**: OpenAI GPT Models
+*   **LLM Integration**: Dual-engine OpenAI GPT Models & Mistral AI Fallback (Mistral Large)
 *   **Document Parsers & Generators**: PyMuPDF (`fitz`), python-docx, ReportLab (PDF generator)
+*   **Containerization**: Docker (Multi-stage Node.js & Python slim)
 ---
 ## 🚀 Getting Started
 ### Prerequisites
@@ -91,5 +92,28 @@ Ensure you have the following installed on your machine:
     ```
     Open [http://localhost:3000](http://localhost:3000) with your browser to see the BidForge application dashboard.
 ---
+## 🐳 Docker & GCP Cloud Run Deployment
+
+Both the backend and frontend services are containerized and can be built/deployed directly to Google Cloud Run:
+
+### 1. Backend Service
+1. Create and configure environment variables in `backend/.env` (set `MISTRAL_API_KEY` for Mistral generation fallback).
+2. Deploy the local folder to GCP:
+   ```bash
+   gcloud run deploy bidforge-backend --source backend/ --project=YOUR_PROJECT_ID --region=us-central1 --allow-unauthenticated
+   ```
+
+### 2. Frontend Service
+1. Create a `frontend/.env.production` file pointing to your deployed backend URL:
+   ```env
+   NEXT_PUBLIC_API_URL="https://your-backend-cloud-run-url.a.run.app"
+   ```
+2. Deploy the frontend folder to GCP:
+   ```bash
+   gcloud run deploy bidforge-frontend --source frontend/ --project=YOUR_PROJECT_ID --region=us-central1 --allow-unauthenticated
+   ```
+
+---
 ## 🔒 License
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
