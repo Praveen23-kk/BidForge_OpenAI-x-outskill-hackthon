@@ -1,0 +1,12 @@
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.db
+*.db
+exports/
+uploads/
+.git
+.gitignore
+.env.example

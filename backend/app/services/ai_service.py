@@ -141,6 +141,43 @@ Return ONLY a valid JSON object matching the format:
         Drafts a response to a specific RFP section using RAG (Knowledge Base context chunks).
         """
         if not settings.OPENAI_API_KEY:
+            try:
+                from app.services.proposal_generator import ProposalGeneratorService
+                import os
+                mistral_key = os.getenv("MISTRAL_API_KEY", "") or "t2KDmFhJIpy6gn9ydS4RfQA6KDdNJ3ZL"
+                if mistral_key:
+                    generator = ProposalGeneratorService(api_key=mistral_key)
+                    context_text = "\n\n".join([f"Context Chunk {i+1}:\n{chunk}" for i, chunk in enumerate(kb_chunks)])
+                    system_prompt = "You are a professional proposal writer specialized in government proposals."
+                    user_prompt = f"""
+You are an expert grant writer and RFP proposal generator.
+Your goal is to write a highly professional, persuasive, and technically accurate proposal section that addresses the requirements of the RFP.
+
+RFP TITLE: {rfp_title}
+SECTION TO WRITE: {section_title}
+SECTION REQUIREMENTS: {section_requirements}
+
+Here are snippets from the company's Knowledge Base (case studies, past proposals, capabilities):
+===
+{context_text}
+===
+
+Additional User Instructions:
+{additional_context or "None provided."}
+
+Guidelines:
+- Write in a highly professional, confident, and direct tone.
+- Incorporate specific facts, methodologies, and evidence from the Knowledge Base context where relevant.
+- Do not make up facts, numbers, or project names that are not in the context.
+- Use clear Markdown formatting with headers, bullet points, and tables where appropriate.
+- Fully address the section requirements.
+
+Draft Content:
+"""
+                    return generator._call_mistral(system_prompt, user_prompt)
+            except Exception as e:
+                print(f"Mistral fallback generation failed: {e}")
+            
             return f"### {section_title}\n\n[Mock generated response for {section_title} based on requirements: {section_requirements}]"
 
         client = cls._get_client()

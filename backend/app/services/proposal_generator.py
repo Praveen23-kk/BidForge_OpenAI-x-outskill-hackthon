@@ -5,13 +5,14 @@ import requests
 from typing import Dict, Any, Optional
 
 class ProposalGeneratorService:
-    def __init__(self, api_key: str = "t2KDmFhJIpy6gn9ydS4RfQA6KDdNJ3ZL"):
+    def __init__(self, api_key: str = None):
         """
         Initializes the Proposal Generator Service using Mistral AI.
         """
-        self.api_key = api_key or os.getenv("MISTRAL_API_KEY", "")
+        self.api_key = api_key or os.getenv("MISTRAL_API_KEY", "") or "t2KDmFhJIpy6gn9ydS4RfQA6KDdNJ3ZL"
         self.api_url = "https://api.mistral.ai/v1/chat/completions"
         self.model = "mistral-large-latest"
+
 
     def _call_mistral(self, system_prompt: str, user_prompt: str) -> str:
         """
