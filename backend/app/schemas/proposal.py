@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, List
 from pydantic import BaseModel, ConfigDict
 from uuid import UUID
 
@@ -19,10 +19,22 @@ class ProposalUpdate(BaseModel):
     draft_content: Optional[Dict[str, str]] = None  # section_id -> markdown text
 
 
+class Citation(BaseModel):
+    index: int  # the [n] number the draft text cites
+    chunk_id: Optional[str] = None
+    kb_id: Optional[str] = None
+    title: str
+    category: Optional[str] = None
+    chunk_index: Optional[int] = None
+    distance: Optional[float] = None
+    snippet: str = ""
+
+
 class ProposalResponse(ProposalBase):
     id: UUID
     status: str
     draft_content: Optional[Dict[str, str]] = None
+    citations: Optional[Dict[str, List[Citation]]] = None  # section_id -> sources
     created_by: Optional[UUID] = None
     created_at: datetime
     updated_at: datetime

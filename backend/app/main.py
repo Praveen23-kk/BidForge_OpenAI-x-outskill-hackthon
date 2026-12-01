@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
-from app.core.database import Base, engine
+from app.core.database import Base, engine, ensure_schema
 
 # Ensure SQLAlchemy models are registered
 from app.models.user import User
@@ -22,6 +22,7 @@ from app.api.endpoints import router as endpoints_router
 # Automatic database tables creation
 try:
     Base.metadata.create_all(bind=engine)
+    ensure_schema()
 except Exception as e:
     print(f"Database connection or table creation failed: {e}")
 

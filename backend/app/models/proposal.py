@@ -14,6 +14,7 @@ class Proposal(Base):
     title = Column(String(255), nullable=False)
     status = Column(String(50), default="draft")  # draft, completed, reviewing
     draft_content = Column(JSON, nullable=True)   # Map of {section_id: markdown_text}
+    citations = Column(JSON, nullable=True)       # Map of {section_id: [knowledge base sources used]}
     
     created_by = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())

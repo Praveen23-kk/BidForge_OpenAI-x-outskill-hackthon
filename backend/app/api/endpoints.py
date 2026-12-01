@@ -15,7 +15,7 @@ from app.models.compliance import ComplianceItem
 
 from app.services.parser_service import PDFParserService
 from app.services.ai_service import AIService
-from app.core.vector_store import query_vector_store
+from app.services.retrieval import retrieve_sources, to_citations
 
 router = APIRouter()
 
@@ -162,27 +162,32 @@ def generate_proposal(
         raise HTTPException(status_code=404, detail="Proposal not found")
 
     search_query = f"{req.section_title} {req.requirements or ''}"
-    search_results = query_vector_store(query_text=search_query, n_results=4)
-    kb_chunks = [res["document"] for res in search_results]
+    sources = retrieve_sources(search_query, n_results=4)
+    citations = to_citations(sources)
 
     draft_text = AIService.generate_proposal_section(
         rfp_title=proposal.rfp.title,
         section_title=req.section_title,
         section_requirements=req.requirements or "Address specifications.",
-        kb_chunks=kb_chunks,
-        additional_context=req.additional_context
+        kb_chunks=[source["text"] for source in sources],
+        additional_context=req.additional_context,
+        source_titles=[source["title"] for source in sources]
     )
 
     current_drafts = dict(proposal.draft_content or {})
     current_drafts[req.section_id] = draft_text
     proposal.draft_content = current_drafts
+    current_citations = dict(proposal.citations or {})
+    current_citations[req.section_id] = citations
+    proposal.citations = current_citations
     db.commit()
     db.refresh(proposal)
 
     return {
         "proposal_id": proposal.id,
         "section_id": req.section_id,
-        "drafted_content": draft_text
+        "drafted_content": draft_text,
+        "citations": citations
     }
 
 
