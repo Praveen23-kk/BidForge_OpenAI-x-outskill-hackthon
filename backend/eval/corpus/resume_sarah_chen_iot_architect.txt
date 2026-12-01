@@ -1,0 +1,13 @@
+Resume: Dr. Sarah Chen, Principal IoT Architect
+
+Proposed role: Lead Solution Architect. Availability: 80 percent of working time for the duration of the contract.
+
+Dr. Chen has more than 15 years of experience designing real time embedded systems, vehicle telematics and edge computing platforms. She holds a Ph.D. in Computer Engineering from Carnegie Mellon University and a bachelor's degree in Electrical Engineering.
+
+She has led the architecture of telemetry networks for five municipal transit systems, including the Metro City upgrade, where she designed the vehicle gateway firmware and the message pipeline that achieves sub second latency. Before joining SmartTransit Solutions in 2017 she spent six years at an automotive supplier working on in vehicle networking and diagnostics.
+
+Professional certifications: ISO 27001 Lead Implementer, AWS Certified Solutions Architect Professional, and Certified Information Systems Security Professional.
+
+Dr. Chen is named as inventor on three patents covering low power position reporting and store and forward messaging for vehicles with intermittent connectivity. She has published eleven peer reviewed papers and is a regular speaker at the Intelligent Transportation Society annual meeting.
+
+On this contract Dr. Chen will be responsible for the overall technical design, will chair the weekly architecture review, and will sign off on every interface specification before it is shared with the client.

@@ -1,0 +1,11 @@
+Boilerplate: Data Integration, Open Standards and Training
+
+SmartTransit Solutions publishes vehicle positions, trip updates and service alerts in the GTFS Realtime format, refreshed every five seconds, so that journey planning applications can use the data without custom work. Static schedules are imported in GTFS format from the client's scheduling system each night.
+
+For integration with the client's own systems we provide a documented REST interface and a streaming interface based on webhooks. Existing connectors are available for the most widely used computer aided dispatch and scheduling products, and for common traffic signal priority controllers. The client owns all of its data and can export the complete history at any time in CSV or Parquet format at no additional charge.
+
+The platform is hosted in two cloud regions within the United States. If the primary region fails, service moves to the second region automatically, with a recovery time objective of 15 minutes and a recovery point objective of 1 minute. Failover is tested every six months and the results are shared with clients.
+
+Training is included in the contract price. Dispatchers receive two half day classroom sessions, maintenance technicians receive one day of hands on training on gateway replacement, and system administrators receive a two day course. All sessions are recorded, and a self paced online course is available for staff who join later. We also train two client employees as trainers so the agency can run its own sessions.
+
+At the end of the contract we provide transition assistance for 90 days, including a full data export and removal of equipment if requested.

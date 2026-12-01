@@ -1,0 +1,13 @@
+Boilerplate: Support Model and Service Level Agreement
+
+SmartTransit Solutions provides support from a network operations center that is staffed 24 hours a day, every day of the year, by our own employees. Support is not outsourced.
+
+We commit to 99.99 percent availability of the cloud platform, measured monthly and excluding maintenance windows that are agreed at least ten days in advance. If availability in a month falls below the commitment, the client receives a service credit of 5 percent of that month's fee for every 0.05 percentage points of shortfall, up to a maximum of 25 percent.
+
+Incidents are classified by severity. A Severity 1 incident is a complete loss of vehicle tracking or of the control room map; we respond within 15 minutes and restore service or provide a workaround within 2 hours. Severity 2 covers a degraded service that affects part of the fleet, with a 1 hour response and an 8 hour restoration target. Severity 3 covers minor faults and questions, with a response on the next business day.
+
+Clients can raise incidents by telephone, by email or through a web portal that shows the live status of every open ticket. For Severity 1 incidents a named incident manager sends an update every 30 minutes until service is restored, followed by a root cause report within three business days.
+
+Each client is assigned a customer success manager who holds a service review every quarter covering availability, incident trends and planned changes.
+
+Platform maintenance is carried out between 1 am and 4 am local time on Sundays, when most transit fleets are at their lowest level of service.

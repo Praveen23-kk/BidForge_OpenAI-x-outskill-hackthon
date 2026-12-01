@@ -1,0 +1,15 @@
+Boilerplate: Implementation Methodology
+
+SmartTransit Solutions delivers every fleet project using the same four phase method, refined over more than 40 deployments.
+
+Phase one, Discovery, lasts four weeks. Our engineers survey a sample of each vehicle type, document the existing dispatch and scheduling systems, and agree acceptance criteria with the client. The output is a signed design document and a detailed plan.
+
+Phase two, Pilot, lasts six weeks. Between 10 and 25 vehicles are equipped and operated in normal service. The pilot must pass the agreed acceptance criteria before any further vehicles are installed. Findings from the pilot are used to correct the installation procedure.
+
+Phase three, Rollout, proceeds depot by depot. Installations are done overnight by two person crews, and each crew completes about eight vehicles per night. Every installed vehicle goes through a 22 point checklist before it returns to service.
+
+Phase four, Hypercare, lasts 30 days after the final vehicle is installed. During this period our engineers remain on site and a daily review call is held with the client before support passes to the network operations center.
+
+Work is planned in two week sprints, with a demonstration to the client at the end of each sprint. Risks are recorded in a shared register that is reviewed weekly. Any change to scope, cost or schedule goes through a written change request that the client must approve before work starts.
+
+Quality assurance is independent of the delivery team. Our quality lead reports to the chief operating officer and can stop a rollout if the defect rate from the installation checklist exceeds 2 percent.

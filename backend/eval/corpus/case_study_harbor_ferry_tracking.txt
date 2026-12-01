@@ -1,0 +1,15 @@
+Case Study: Harbor District Ferry Tracking and Passenger Counting
+
+Client: Harbor District Port Commission. Period: June 2023 to February 2024. Contract value: 1.1 million dollars.
+
+The Port Commission operates 14 passenger ferries across three routes and had no reliable way to tell passengers when the next vessel would arrive. Cellular coverage on the water is patchy, so a land based design could not simply be reused.
+
+SmartTransit Solutions installed a marine grade gateway on each ferry that combines cellular connectivity with a satellite backup link. When neither link is available the gateway stores readings locally and uploads them when the vessel docks. Positions are reported every two seconds, which is sufficient for vessels that travel below 25 knots.
+
+Infrared passenger counters were fitted at every boarding ramp. Counts are reconciled against ticket sales each night, and the measured counting accuracy over the first six months was 97.8 percent. The Commission uses the counts to prove compliance with the legal passenger capacity of each vessel.
+
+The project was delivered two months early and 6 percent under budget. Arrival predictions are published to a public mobile app and to displays at seven terminals. In the first season after launch, complaints about missed connections fell by 41 percent, and the Commission reallocated one vessel from an over served route to an under served one based on the ridership data.
+
+The system also records engine hours and fuel consumption. Using that data the Commission adjusted cruising speeds on its longest route and reported an 8 percent reduction in fuel use.
+
+This case study demonstrates that our telemetry platform is not limited to road vehicles and that it works where network coverage is intermittent.

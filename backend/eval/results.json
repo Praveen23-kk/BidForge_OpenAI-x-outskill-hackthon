@@ -1,0 +1,278 @@
+{
+  "summary": {
+    "date": "2026-12-01",
+    "questions": 20,
+    "chunks_indexed": 19,
+    "embedding_model": "all-MiniLM-L6-v2 (local)",
+    "top_k": 5,
+    "hit_rate_at_1": 0.8,
+    "hit_rate_at_3": 0.95,
+    "hit_rate_at_5": 1.0,
+    "mrr": 0.879,
+    "generation_model": null,
+    "faithfulness": null,
+    "citation_accuracy": null
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "question": "Describe your experience delivering real-time vehicle location systems for a large municipal bus and rail fleet, including the update frequency achieved.",
+      "expected_source": "past_proposal_metro_city_telemetry.txt",
+      "retrieved": [
+        "past_proposal_metro_city_telemetry.txt",
+        "boilerplate_data_integration_and_training.txt",
+        "case_study_harbor_ferry_tracking.txt",
+        "boilerplate_implementation_methodology.txt",
+        "past_proposal_metro_city_telemetry.txt"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "q02",
+      "question": "What measured uptime and end-to-end latency has your platform achieved in production for a comparable client?",
+      "expected_source": "past_proposal_metro_city_telemetry.txt",
+      "retrieved": [
+        "case_study_harbor_ferry_tracking.txt",
+        "boilerplate_support_and_sla.txt",
+        "boilerplate_security_and_compliance.txt",
+        "past_proposal_metro_city_telemetry.txt",
+        "boilerplate_data_integration_and_training.txt"
+      ],
+      "rank": 4
+    },
+    {
+      "id": "q03",
+      "question": "How does your solution keep reporting when vehicles operate in areas with poor or no mobile network coverage, such as on water?",
+      "expected_source": "case_study_harbor_ferry_tracking.txt",
+      "retrieved": [
+        "case_study_harbor_ferry_tracking.txt",
+        "past_proposal_metro_city_telemetry.txt",
+        "boilerplate_support_and_sla.txt",
+        "case_study_harbor_ferry_tracking.txt",
+        "boilerplate_implementation_methodology.txt"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "q04",
+      "question": "Provide evidence of automatic passenger counting capability and its accuracy.",
+      "expected_source": "case_study_harbor_ferry_tracking.txt",
+      "retrieved": [
+        "case_study_harbor_ferry_tracking.txt",
+        "case_study_harbor_ferry_tracking.txt",
+        "case_study_riverside_school_bus_fleet.txt",
+        "boilerplate_implementation_methodology.txt",
+        "past_proposal_metro_city_telemetry.txt"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "q05",
+      "question": "Describe a project involving student transportation and how parents are kept informed.",
+      "expected_source": "case_study_riverside_school_bus_fleet.txt",
+      "retrieved": [
+        "case_study_riverside_school_bus_fleet.txt",
+        "resume_marcus_reyes_program_manager.txt",
+        "case_study_harbor_ferry_tracking.txt",
+        "case_study_riverside_school_bus_fleet.txt",
+        "boilerplate_data_integration_and_training.txt"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "q06",
+      "question": "How do you protect the privacy of minors' location data, and how long is it kept?",
+      "expected_source": "case_study_riverside_school_bus_fleet.txt",
+      "retrieved": [
+        "boilerplate_security_and_compliance.txt",
+        "case_study_riverside_school_bus_fleet.txt",
+        "case_study_riverside_school_bus_fleet.txt",
+        "boilerplate_security_and_compliance.txt",
+        "case_study_harbor_ferry_tracking.txt"
+      ],
+      "rank": 2
+    },
+    {
+      "id": "q07",
+      "question": "Identify the proposed lead technical architect and state their academic qualifications and security certifications.",
+      "expected_source": "resume_sarah_chen_iot_architect.txt",
+      "retrieved": [
+        "resume_sarah_chen_iot_architect.txt",
+        "resume_marcus_reyes_program_manager.txt",
+        "resume_marcus_reyes_program_manager.txt",
+        "boilerplate_company_overview.txt",
+        "boilerplate_security_and_compliance.txt"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "q08",
+      "question": "Does any member of the proposed team hold patents or publications relevant to vehicle telematics?",
+      "expected_source": "resume_sarah_chen_iot_architect.txt",
+      "retrieved": [
+        "case_study_harbor_ferry_tracking.txt",
+        "boilerplate_company_overview.txt",
+        "resume_sarah_chen_iot_architect.txt",
+        "past_proposal_metro_city_telemetry.txt",
+        "resume_marcus_reyes_program_manager.txt"
+      ],
+      "rank": 3
+    },
+    {
+      "id": "q09",
+      "question": "Who will be the project manager, are they PMP certified, and what is their record of delivering on budget?",
+      "expected_source": "resume_marcus_reyes_program_manager.txt",
+      "retrieved": [
+        "resume_marcus_reyes_program_manager.txt",
+        "resume_marcus_reyes_program_manager.txt",
+        "resume_sarah_chen_iot_architect.txt",
+        "case_study_riverside_school_bus_fleet.txt",
+        "boilerplate_implementation_methodology.txt"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "q10",
+      "question": "How often will the vendor meet with the agency's steering committee and who has authority to commit vendor resources?",
+      "expected_source": "resume_marcus_reyes_program_manager.txt",
+      "retrieved": [
+        "boilerplate_data_integration_and_training.txt",
+        "resume_marcus_reyes_program_manager.txt",
+        "boilerplate_support_and_sla.txt",
+        "resume_marcus_reyes_program_manager.txt",
+        "boilerplate_implementation_methodology.txt"
+      ],
+      "rank": 2
+    },
+    {
+      "id": "q11",
+      "question": "State the encryption standards used for stored data and for data sent between vehicles and the cloud.",
+      "expected_source": "boilerplate_security_and_compliance.txt",
+      "retrieved": [
+        "boilerplate_security_and_compliance.txt",
+        "boilerplate_data_integration_and_training.txt",
+        "case_study_harbor_ferry_tracking.txt",
+        "boilerplate_company_overview.txt",
+        "resume_sarah_chen_iot_architect.txt"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "q12",
+      "question": "Provide your information security certifications and describe how often independent penetration testing is performed.",
+      "expected_source": "boilerplate_security_and_compliance.txt",
+      "retrieved": [
+        "boilerplate_security_and_compliance.txt",
+        "boilerplate_implementation_methodology.txt",
+        "case_study_riverside_school_bus_fleet.txt",
+        "boilerplate_company_overview.txt",
+        "resume_sarah_chen_iot_architect.txt"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "q13",
+      "question": "What is your guaranteed response and resolution time for a critical outage?",
+      "expected_source": "boilerplate_support_and_sla.txt",
+      "retrieved": [
+        "boilerplate_support_and_sla.txt",
+        "boilerplate_support_and_sla.txt",
+        "past_proposal_metro_city_telemetry.txt",
+        "boilerplate_security_and_compliance.txt",
+        "boilerplate_implementation_methodology.txt"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "q14",
+      "question": "What financial remedy does the agency receive if the availability commitment is missed?",
+      "expected_source": "boilerplate_support_and_sla.txt",
+      "retrieved": [
+        "boilerplate_support_and_sla.txt",
+        "boilerplate_implementation_methodology.txt",
+        "boilerplate_data_integration_and_training.txt",
+        "boilerplate_support_and_sla.txt",
+        "past_proposal_metro_city_telemetry.txt"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "q15",
+      "question": "Outline the phases of your deployment approach and how a pilot is used before full installation.",
+      "expected_source": "boilerplate_implementation_methodology.txt",
+      "retrieved": [
+        "boilerplate_implementation_methodology.txt",
+        "boilerplate_implementation_methodology.txt",
+        "boilerplate_support_and_sla.txt",
+        "boilerplate_data_integration_and_training.txt",
+        "past_proposal_metro_city_telemetry.txt"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "q16",
+      "question": "Describe your quality assurance process during vehicle installation and how scope changes are controlled.",
+      "expected_source": "boilerplate_implementation_methodology.txt",
+      "retrieved": [
+        "boilerplate_implementation_methodology.txt",
+        "boilerplate_implementation_methodology.txt",
+        "boilerplate_support_and_sla.txt",
+        "resume_sarah_chen_iot_architect.txt",
+        "past_proposal_metro_city_telemetry.txt"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "q17",
+      "question": "Provide the size, financial stability and insurance coverage of your organization.",
+      "expected_source": "boilerplate_company_overview.txt",
+      "retrieved": [
+        "boilerplate_company_overview.txt",
+        "boilerplate_implementation_methodology.txt",
+        "boilerplate_data_integration_and_training.txt",
+        "resume_marcus_reyes_program_manager.txt",
+        "boilerplate_company_overview.txt"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "q18",
+      "question": "Does your system publish data in open standard feeds, and what disaster recovery objectives do you commit to?",
+      "expected_source": "boilerplate_data_integration_and_training.txt",
+      "retrieved": [
+        "boilerplate_data_integration_and_training.txt",
+        "boilerplate_support_and_sla.txt",
+        "case_study_harbor_ferry_tracking.txt",
+        "case_study_riverside_school_bus_fleet.txt",
+        "boilerplate_support_and_sla.txt"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "q19",
+      "question": "What training is provided to dispatchers, technicians and administrators, and is it included in the price?",
+      "expected_source": "boilerplate_data_integration_and_training.txt",
+      "retrieved": [
+        "boilerplate_data_integration_and_training.txt",
+        "resume_marcus_reyes_program_manager.txt",
+        "boilerplate_data_integration_and_training.txt",
+        "boilerplate_implementation_methodology.txt",
+        "past_proposal_metro_city_telemetry.txt"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "q20",
+      "question": "How long are telemetry records retained and how quickly is the agency notified of a data breach?",
+      "expected_source": "boilerplate_security_and_compliance.txt",
+      "retrieved": [
+        "boilerplate_security_and_compliance.txt",
+        "boilerplate_support_and_sla.txt",
+        "boilerplate_security_and_compliance.txt",
+        "past_proposal_metro_city_telemetry.txt",
+        "past_proposal_metro_city_telemetry.txt"
+      ],
+      "rank": 1
+    }
+  ]
+}

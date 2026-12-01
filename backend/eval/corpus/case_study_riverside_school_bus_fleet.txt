@@ -1,0 +1,13 @@
+Case Study: Riverside County School Bus Fleet Safety Program
+
+Client: Riverside County Office of Education. Period: August 2022 to May 2023. Contract value: 780 thousand dollars.
+
+Riverside County transports about 19,000 students each day on 310 school buses run by four separate operators. Parents had no visibility of delays, and the county could not verify that operators were following approved routes.
+
+SmartTransit Solutions equipped all 310 buses with telemetry units and student card readers. Students tap a card when boarding and leaving, and a parent or guardian receives a notification on a mobile app within ten seconds. The app is available in English and Spanish and reached 71 percent adoption among families within the first term.
+
+Route adherence is checked automatically. If a bus leaves its approved corridor by more than 400 meters, or stops for longer than five minutes outside a designated stop, the dispatcher receives an alert. Harsh braking and speeding events are scored per driver and reviewed monthly with each operator. Over the first school year, recorded speeding events fell by 58 percent.
+
+Because the data concerns children, the county required strict privacy controls. Location history linked to an individual student is deleted after 30 days, parents can only see their own child's bus, and no student names are stored on the vehicle unit. An independent privacy impact assessment was completed before launch and found no high risk items.
+
+The program was delivered on time and on budget. The county superintendent's office has agreed to act as a reference for future bids, and two neighbouring counties have since joined the same contract.

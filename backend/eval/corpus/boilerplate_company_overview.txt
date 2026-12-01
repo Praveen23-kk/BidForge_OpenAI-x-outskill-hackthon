@@ -1,0 +1,13 @@
+Boilerplate: Company Overview
+
+SmartTransit Solutions Inc. was founded in 2011 and is headquartered in Columbus, Ohio, with regional offices in Sacramento and Tampa. The company employs 184 people, of whom 112 are engineers. It is privately held and has been profitable in each of the last eight financial years.
+
+Our only business is real time telemetry for public fleets: buses, light rail, ferries, school transport and municipal service vehicles. We currently have equipment on more than 21,000 vehicles for 63 public agencies in 17 states.
+
+The company is registered as a small business under the applicable federal size standard and holds an active registration in the System for Award Management. We carry professional liability insurance of 5 million dollars and cyber liability insurance of 10 million dollars, and can name the client as an additional insured.
+
+We design our own vehicle gateway hardware and write all of the platform software in house. Hardware is assembled by a contract manufacturer in Ohio, which allows us to comply with domestic content preferences in federally funded procurements.
+
+Our annual revenue in the last financial year was 46 million dollars. Audited financial statements for the past three years are available to evaluators under a confidentiality agreement.
+
+SmartTransit Solutions has never had a contract terminated for default and has no pending litigation with any client.

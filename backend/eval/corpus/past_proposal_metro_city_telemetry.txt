@@ -1,0 +1,13 @@
+Past Proposal Summary: Metro City Transit Telemetry Upgrade (2025)
+
+SmartTransit Solutions was the prime contractor for the Metro City Transit Telemetry Upgrade, awarded in January 2025 with a contract value of 4.2 million dollars. The scope covered 640 buses and 38 light rail vehicles operated by the Metro City Transit Authority.
+
+Each vehicle was fitted with a ruggedized IoT gateway that publishes GPS position, speed, heading and door status every 100 milliseconds over a 5G cellular link, with automatic fallback to LTE in tunnels and depots. Messages are sent using MQTT with quality of service level 1 and are buffered on the vehicle for up to 30 minutes when coverage is lost, so no position history is dropped.
+
+The rollout was completed in three phases over nine months: a 20 vehicle pilot on two routes, a depot by depot installation carried out overnight to avoid service disruption, and a final cutover in which the legacy radio based tracking system was switched off. The project finished three weeks ahead of the contract schedule.
+
+During the first twelve months of operation the platform recorded 99.995 percent availability, measured at the ingestion endpoint. Median end to end latency from vehicle to control room map was 310 milliseconds. Passenger information displays at 212 stops now show arrival predictions with an average error of 42 seconds, down from more than three minutes under the previous system.
+
+The Authority's Director of Operations provided a written reference stating that the telemetry feed was integrated into the city's adaptive traffic signal grid without a single unplanned outage. The contract included a two year extension option which the Authority exercised in March 2026.
+
+Lessons learned on this project include installing gateways in the driver cabin electronics bay rather than the roof to simplify maintenance, and scheduling firmware updates only while vehicles are parked in the depot on wireless network coverage.

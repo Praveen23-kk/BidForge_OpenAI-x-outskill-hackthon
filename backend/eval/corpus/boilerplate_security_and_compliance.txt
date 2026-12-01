@@ -1,0 +1,13 @@
+Boilerplate: Cybersecurity and Compliance Framework
+
+SmartTransit Solutions operates an information security management system that has been certified to ISO 27001 since 2019. The certificate is issued by an accredited body and is re audited every year, with the most recent surveillance audit closed with zero major findings. We also hold a SOC 2 Type II report covering security, availability and confidentiality.
+
+All data at rest is encrypted with AES-256 using keys held in a hardware security module. All data in transit, including the link between each vehicle and the cloud, is protected with TLS 1.3 and mutual certificate authentication, so a device that has been removed from a vehicle cannot connect.
+
+Access to production systems requires multi factor authentication and is granted on a least privilege basis. Access rights are reviewed every quarter and removed within one business day when a member of staff leaves. Administrative actions are written to an append only audit log.
+
+An independent firm carries out a penetration test of the platform twice a year. Critical vulnerabilities are patched within 72 hours and high severity ones within 14 days. Source code is scanned for known vulnerable dependencies on every build.
+
+Telemetry records are retained in immutable cold storage for seven years to satisfy public records requirements, after which they are deleted automatically. Clients may request a shorter period for personal data.
+
+In the event of a security incident that affects client data we notify the client's designated contact within 24 hours of confirmation and provide a written report within five business days.
