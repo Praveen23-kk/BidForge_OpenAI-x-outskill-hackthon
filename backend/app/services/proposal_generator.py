@@ -2,14 +2,14 @@ import os
 import sys
 import json
 import requests
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Optional, Iterator
 
 class ProposalGeneratorService:
     def __init__(self, api_key: str = None):
         """
         Initializes the Proposal Generator Service using Mistral AI.
         """
-        self.api_key = api_key or os.getenv("MISTRAL_API_KEY", "") or "t2KDmFhJIpy6gn9ydS4RfQA6KDdNJ3ZL"
+        self.api_key = api_key or os.getenv("MISTRAL_API_KEY", "")
         self.api_url = "https://api.mistral.ai/v1/chat/completions"
         self.model = "mistral-large-latest"
 
@@ -49,6 +49,45 @@ class ProposalGeneratorService:
                 except Exception:
                     pass
             raise RuntimeError(f"Mistral API request failed: {str(e)}{err_detail}")
+
+    def _stream_mistral(self, system_prompt: str, user_prompt: str) -> Iterator[str]:
+        """
+        Streams a Chat Completions response from Mistral AI, yielding text fragments
+        as they arrive (server-sent events).
+        """
+        if not self.api_key:
+            raise ValueError("Mistral API key is missing. Please configure key.")
+
+        headers = {
+            "Content-Type": "application/json",
+            "Accept": "text/event-stream",
+            "Authorization": f"Bearer {self.api_key}"
+        }
+        payload = {
+            "model": self.model,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt}
+            ],
+            "temperature": 0.3,
+            "stream": True
+        }
+
+        with requests.post(self.api_url, headers=headers, json=payload, timeout=60, stream=True) as response:
+            response.raise_for_status()
+            response.encoding = "utf-8"
+            for line in response.iter_lines(decode_unicode=True):
+                if not line or not line.startswith("data:"):
+                    continue
+                data = line[len("data:"):].strip()
+                if data == "[DONE]":
+                    break
+                try:
+                    delta = json.loads(data)["choices"][0].get("delta", {}).get("content")
+                except (ValueError, KeyError, IndexError):
+                    continue
+                if delta:
+                    yield delta
 
     def generate_executive_summary(self, rfp_data: Dict[str, Any], company_profile: str) -> str:
         """

@@ -1,5 +1,7 @@
 import json
-from typing import List, Dict, Any, Optional
+import os
+import re
+from typing import List, Dict, Any, Optional, Iterator
 from openai import OpenAI
 from app.core.config import settings
 
@@ -128,6 +130,63 @@ Return ONLY a valid JSON object matching the format:
         except Exception:
             return []
 
+    SECTION_SYSTEM_PROMPT = "You are a professional proposal writer specialized in government proposals."
+
+    @staticmethod
+    def _mistral_key() -> str:
+        return settings.MISTRAL_API_KEY or os.getenv("MISTRAL_API_KEY", "")
+
+    @staticmethod
+    def build_section_prompt(
+        rfp_title: str,
+        section_title: str,
+        section_requirements: str,
+        kb_chunks: List[str],
+        additional_context: Optional[str] = None,
+        source_titles: Optional[List[str]] = None
+    ) -> str:
+        """
+        Builds the RAG prompt for one proposal section. Each knowledge base snippet is
+        numbered ([1], [2], ...) so the model can cite the snippet a statement came from.
+        """
+        blocks = []
+        for i, chunk in enumerate(kb_chunks):
+            title = source_titles[i] if source_titles and i < len(source_titles) else None
+            header = f"[{i + 1}] Source: {title}" if title else f"[{i + 1}]"
+            blocks.append(f"{header}\n{chunk}")
+        context_text = "\n\n".join(blocks) if blocks else "(No knowledge base snippets were found.)"
+
+        return f"""
+You are an expert grant writer and RFP proposal generator.
+Your goal is to write a highly professional, persuasive, and technically accurate proposal section that addresses the requirements of the RFP.
+
+RFP TITLE: {rfp_title}
+SECTION TO WRITE: {section_title}
+SECTION REQUIREMENTS: {section_requirements}
+
+Here are numbered snippets from the company's Knowledge Base (case studies, past proposals, capabilities):
+===
+{context_text}
+===
+
+Additional User Instructions:
+{additional_context or "None provided."}
+
+Guidelines:
+- Write in a highly professional, confident, and direct tone.
+- Incorporate specific facts, methodologies, and evidence from the Knowledge Base context where relevant.
+- Do not make up facts, numbers, or project names that are not in the context.
+- When a statement uses a fact from a snippet, cite it with that snippet's bracketed number right after the statement, e.g. [1] or [2][3]. Only use numbers that appear above.
+- Use clear Markdown formatting with headers, bullet points, and tables where appropriate.
+- Fully address the section requirements.
+
+Draft Content:
+"""
+
+    @staticmethod
+    def _mock_section(section_title: str, section_requirements: str) -> str:
+        return f"### {section_title}\n\n[Mock generated response for {section_title} based on requirements: {section_requirements}]"
+
     @classmethod
     def generate_proposal_section(
         cls,
@@ -135,85 +194,35 @@ Return ONLY a valid JSON object matching the format:
         section_title: str,
         section_requirements: str,
         kb_chunks: List[str],
-        additional_context: Optional[str] = None
+        additional_context: Optional[str] = None,
+        source_titles: Optional[List[str]] = None
     ) -> str:
         """
         Drafts a response to a specific RFP section using RAG (Knowledge Base context chunks).
+        Uses OpenAI when configured, otherwise Mistral, otherwise a mock response.
         """
+        prompt = cls.build_section_prompt(
+            rfp_title, section_title, section_requirements, kb_chunks, additional_context, source_titles
+        )
+
         if not settings.OPENAI_API_KEY:
-            try:
-                from app.services.proposal_generator import ProposalGeneratorService
-                import os
-                mistral_key = os.getenv("MISTRAL_API_KEY", "") or "t2KDmFhJIpy6gn9ydS4RfQA6KDdNJ3ZL"
-                if mistral_key:
+            mistral_key = cls._mistral_key()
+            if mistral_key:
+                try:
+                    from app.services.proposal_generator import ProposalGeneratorService
                     generator = ProposalGeneratorService(api_key=mistral_key)
-                    context_text = "\n\n".join([f"Context Chunk {i+1}:\n{chunk}" for i, chunk in enumerate(kb_chunks)])
-                    system_prompt = "You are a professional proposal writer specialized in government proposals."
-                    user_prompt = f"""
-You are an expert grant writer and RFP proposal generator.
-Your goal is to write a highly professional, persuasive, and technically accurate proposal section that addresses the requirements of the RFP.
+                    return generator._call_mistral(cls.SECTION_SYSTEM_PROMPT, prompt)
+                except Exception as e:
+                    print(f"Mistral fallback generation failed: {e}")
 
-RFP TITLE: {rfp_title}
-SECTION TO WRITE: {section_title}
-SECTION REQUIREMENTS: {section_requirements}
-
-Here are snippets from the company's Knowledge Base (case studies, past proposals, capabilities):
-===
-{context_text}
-===
-
-Additional User Instructions:
-{additional_context or "None provided."}
-
-Guidelines:
-- Write in a highly professional, confident, and direct tone.
-- Incorporate specific facts, methodologies, and evidence from the Knowledge Base context where relevant.
-- Do not make up facts, numbers, or project names that are not in the context.
-- Use clear Markdown formatting with headers, bullet points, and tables where appropriate.
-- Fully address the section requirements.
-
-Draft Content:
-"""
-                    return generator._call_mistral(system_prompt, user_prompt)
-            except Exception as e:
-                print(f"Mistral fallback generation failed: {e}")
-            
-            return f"### {section_title}\n\n[Mock generated response for {section_title} based on requirements: {section_requirements}]"
+            return cls._mock_section(section_title, section_requirements)
 
         client = cls._get_client()
-        
-        context_text = "\n\n".join([f"Context Chunk {i+1}:\n{chunk}" for i, chunk in enumerate(kb_chunks)])
-        
-        prompt = f"""
-You are an expert grant writer and RFP proposal generator.
-Your goal is to write a highly professional, persuasive, and technically accurate proposal section that addresses the requirements of the RFP.
-
-RFP TITLE: {rfp_title}
-SECTION TO WRITE: {section_title}
-SECTION REQUIREMENTS: {section_requirements}
-
-Here are snippets from the company's Knowledge Base (case studies, past proposals, capabilities):
-===
-{context_text}
-===
-
-Additional User Instructions:
-{additional_context or "None provided."}
-
-Guidelines:
-- Write in a highly professional, confident, and direct tone.
-- Incorporate specific facts, methodologies, and evidence from the Knowledge Base context where relevant.
-- Do not make up facts, numbers, or project names that are not in the context.
-- Use clear Markdown formatting with headers, bullet points, and tables where appropriate.
-- Fully address the section requirements.
-
-Draft Content:
-"""
         try:
             response = client.chat.completions.create(
                 model="gpt-4o",
                 messages=[
-                    {"role": "system", "content": "You are a professional proposal writer specialized in government proposals."},
+                    {"role": "system", "content": cls.SECTION_SYSTEM_PROMPT},
                     {"role": "user", "content": prompt}
                 ],
                 temperature=0.5
@@ -221,6 +230,63 @@ Draft Content:
             return response.choices[0].message.content
         except Exception as e:
             return f"Error generating section: {str(e)}"
+
+    @classmethod
+    def stream_proposal_section(
+        cls,
+        rfp_title: str,
+        section_title: str,
+        section_requirements: str,
+        kb_chunks: List[str],
+        additional_context: Optional[str] = None,
+        source_titles: Optional[List[str]] = None
+    ) -> Iterator[str]:
+        """
+        Same as generate_proposal_section, but yields the draft as text fragments
+        while the model is writing so the client can show it as it arrives.
+        """
+        prompt = cls.build_section_prompt(
+            rfp_title, section_title, section_requirements, kb_chunks, additional_context, source_titles
+        )
+
+        if not settings.OPENAI_API_KEY:
+            mistral_key = cls._mistral_key()
+            if mistral_key:
+                sent_any = False
+                try:
+                    from app.services.proposal_generator import ProposalGeneratorService
+                    generator = ProposalGeneratorService(api_key=mistral_key)
+                    for piece in generator._stream_mistral(cls.SECTION_SYSTEM_PROMPT, prompt):
+                        sent_any = True
+                        yield piece
+                    return
+                except Exception as e:
+                    print(f"Mistral fallback streaming failed: {e}")
+                    if sent_any:
+                        # Part of the draft already reached the client; do not append a mock to it.
+                        return
+
+            # Mock response, split into words so streaming behaves the same without API keys
+            for piece in re.findall(r"\S+\s*", cls._mock_section(section_title, section_requirements)):
+                yield piece
+            return
+
+        client = cls._get_client()
+        try:
+            stream = client.chat.completions.create(
+                model="gpt-4o",
+                messages=[
+                    {"role": "system", "content": cls.SECTION_SYSTEM_PROMPT},
+                    {"role": "user", "content": prompt}
+                ],
+                temperature=0.5,
+                stream=True
+            )
+            for chunk in stream:
+                if chunk.choices and chunk.choices[0].delta.content:
+                    yield chunk.choices[0].delta.content
+        except Exception as e:
+            yield f"Error generating section: {str(e)}"
 
     @classmethod
     def verify_proposal_compliance(cls, proposal_text: str, compliance_items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:

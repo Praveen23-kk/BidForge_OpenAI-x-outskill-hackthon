@@ -18,6 +18,9 @@ class Settings(BaseSettings):
     # OpenAI API
     OPENAI_API_KEY: str = ""
 
+    # Mistral API (generation fallback when no OpenAI key is set)
+    MISTRAL_API_KEY: str = ""
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
