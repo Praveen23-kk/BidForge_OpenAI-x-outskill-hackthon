@@ -13,13 +13,27 @@ def get_openai_client() -> OpenAI:
     return OpenAI(api_key=settings.OPENAI_API_KEY)
 
 
+_local_embedder = None
+
+
+def _local_embedding(text: str) -> List[float]:
+    """
+    Embeds text with ChromaDB's bundled sentence-transformer (all-MiniLM-L6-v2, ONNX).
+    Runs on the machine, needs no API key; the model is downloaded on first use.
+    """
+    global _local_embedder
+    if _local_embedder is None:
+        from chromadb.utils import embedding_functions
+        _local_embedder = embedding_functions.DefaultEmbeddingFunction()
+    return [float(value) for value in _local_embedder([text])[0]]
+
+
 def get_embedding(text: str, model: str = "text-embedding-3-small") -> List[float]:
     """Generates an embedding vector using OpenAI's embedding API."""
     if not settings.OPENAI_API_KEY:
-        # Fallback or stub for testing without API keys
-        import random
-        return [random.random() for _ in range(1536)]
-        
+        # No OpenAI key: embed locally so retrieval still ranks by meaning
+        return _local_embedding(text)
+
     client = get_openai_client()
     # Replace newlines as recommended by OpenAI documentation
     clean_text = text.replace("\n", " ")
@@ -29,10 +43,10 @@ def get_embedding(text: str, model: str = "text-embedding-3-small") -> List[floa
 
 def get_knowledge_collection():
     """Returns or creates the knowledge base collection in ChromaDB."""
-    # We use manual embeddings to ensure consistency and avoid library mismatch issues
-    return chroma_client.get_or_create_collection(
-        name="bidforge_knowledge_base"
-    )
+    # We use manual embeddings to ensure consistency and avoid library mismatch issues.
+    # OpenAI and local embeddings have different sizes, so each gets its own collection.
+    name = "bidforge_knowledge_base" if settings.OPENAI_API_KEY else "bidforge_knowledge_base_local"
+    return chroma_client.get_or_create_collection(name=name)
 
 
 def add_to_vector_store(text: str, metadata: Dict[str, Any], doc_id: str):
