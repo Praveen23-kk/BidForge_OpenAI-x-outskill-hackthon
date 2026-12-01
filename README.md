@@ -1,4 +1,6 @@
-# BidForge AI 🚀
+# BidForge AI – RFP Automation 🚀
+> Built at the OpenAI × Outskill Hackathon.
+
 BidForge is an AI-powered Request for Proposal (RFP) and Bid Automation system. It streamlines the creation of sales bids, proposals, and compliance checks by leveraging LLM capability (OpenAI + Mistral AI fallback) and a Retrieval-Augmented Generation (RAG) knowledge base. 
 ---
 ## 🌟 Key Features
