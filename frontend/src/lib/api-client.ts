@@ -1,5 +1,17 @@
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
 
+// A knowledge base source a generated section was written from
+export interface Citation {
+  index: number; // the [n] number used in the draft text
+  title: string;
+  category?: string | null;
+  kb_id?: string | null;
+  chunk_id?: string | null;
+  chunk_index?: number | null;
+  distance?: number | null;
+  snippet: string;
+}
+
 // Helper to get authorization headers
 function getHeaders(isMultipart = false) {
   const token = typeof window !== "undefined" ? localStorage.getItem("bidforge_token") : null;
@@ -209,6 +221,68 @@ export const api = {
         }),
         headers: getHeaders(),
       });
+    },
+
+    // Streams a section draft over server-sent events: the sources arrive first,
+    // then the text in fragments, then the full saved draft.
+    async generateSectionStream(
+      proposalId: string,
+      section: { sectionId: string; sectionTitle: string; requirements?: string; additionalContext?: string },
+      handlers: {
+        onSources?: (citations: Citation[]) => void;
+        onToken?: (text: string) => void;
+      } = {}
+    ): Promise<string> {
+      const response = await fetch(`${API_BASE_URL}/proposals/${proposalId}/sections/generate/stream`, {
+        method: "POST",
+        body: JSON.stringify({
+          section_id: section.sectionId,
+          section_title: section.sectionTitle,
+          requirements: section.requirements,
+          additional_context: section.additionalContext,
+        }),
+        headers: { ...getHeaders(), Accept: "text/event-stream" },
+      });
+
+      if (!response.ok || !response.body) {
+        const errorBody = await response.json().catch(() => ({ detail: "Unknown error occurred" }));
+        throw new Error(errorBody.detail || response.statusText);
+      }
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let finalText: string | null = null;
+
+      const handleEvent = (block: string) => {
+        let event = "message";
+        let data = "";
+        for (const line of block.split("\n")) {
+          if (line.startsWith("event:")) event = line.slice(6).trim();
+          else if (line.startsWith("data:")) data += line.slice(5).trim();
+        }
+        if (!data) return;
+        const payload = JSON.parse(data);
+        if (event === "sources") handlers.onSources?.(payload.citations || []);
+        else if (event === "token") handlers.onToken?.(payload.text || "");
+        else if (event === "done") finalText = payload.content ?? "";
+        else if (event === "error") throw new Error(payload.detail || "Generation failed");
+      };
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const blocks = buffer.split("\n\n");
+        buffer = blocks.pop() || "";
+        blocks.forEach(handleEvent);
+      }
+      if (buffer.trim()) handleEvent(buffer);
+
+      if (finalText === null) {
+        throw new Error("The connection closed before the draft was finished.");
+      }
+      return finalText;
     },
 
     async downloadExport(proposalId: string, format: string = "docx"): Promise<Blob> {

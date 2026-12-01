@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { api } from "@/lib/api-client";
+import { api, type Citation } from "@/lib/api-client";
 import DashboardNav from "@/components/dashboard/nav";
 import { useToast } from "@/components/toast";
 import { 
@@ -21,7 +21,8 @@ import {
   Sparkles,
   Check,
   Activity,
-  Info
+  Info,
+  BookOpen
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -148,6 +149,8 @@ export default function ProposalWorkspacePage() {
     setOptionalTotal(optTotalCount);
   };
 
+  const activeCitations: Citation[] = proposal?.citations?.[activeSectionId] || [];
+
   const handleSaveDraft = async () => {
     if (!proposal || !activeSectionId) return;
     setSaving(true);
@@ -170,25 +173,41 @@ export default function ProposalWorkspacePage() {
   const handleGenerateSection = async () => {
     if (!proposal || !activeSectionId) return;
     setGenerating(true);
-    info("Mistral AI RAG model is writing proposal section draft...");
-    
+    info("Retrieving knowledge base sources and writing the section draft...");
+
     // Find active section details from RFP parsed sections
     const activeSec = rfp.parsed_sections?.find((s: any) => s.id === activeSectionId);
-    
+    const sectionId = activeSectionId;
+    const previousDraft = draftContent;
+
     try {
-      const updatedProp = await api.proposals.generateSection(
+      setDraftContent("");
+      const finalText = await api.proposals.generateSectionStream(
         proposalId,
-        activeSectionId,
-        activeSec?.title || "Proposal Section",
-        activeSec?.requirements || "Write response.",
-        additionalContext
+        {
+          sectionId,
+          sectionTitle: activeSec?.title || "Proposal Section",
+          requirements: activeSec?.requirements || "Write response.",
+          additionalContext,
+        },
+        {
+          // Sources arrive before the text, so they are visible while the draft is written
+          onSources: (citations) =>
+            setProposal((prev: any) => ({
+              ...prev,
+              citations: { ...(prev?.citations || {}), [sectionId]: citations },
+            })),
+          onToken: (text) => setDraftContent((prev) => prev + text),
+        }
       );
-      
-      setProposal(updatedProp);
-      setDraftContent(updatedProp.draft_content?.[activeSectionId] || "");
-      success("Draft response successfully co-written using Mistral RAG context!");
-      calculateStats(requirements, updatedProp.draft_content || {});
+
+      const updatedDrafts = { ...(proposal.draft_content || {}), [sectionId]: finalText };
+      setProposal((prev: any) => ({ ...prev, draft_content: updatedDrafts }));
+      setDraftContent(finalText);
+      success("Draft written from your knowledge base. Sources are listed under the editor.");
+      calculateStats(requirements, updatedDrafts);
     } catch (err: any) {
+      setDraftContent(previousDraft);
       error(`Generation failed: ${err.message}`);
     } finally {
       setGenerating(false);
@@ -501,6 +520,7 @@ export default function ProposalWorkspacePage() {
                     setActiveSectionId(secId);
                     setDraftContent(proposal?.draft_content?.[secId] || "");
                   }}
+                  disabled={generating}
                   className="bg-black border border-slate-900 rounded-lg px-3 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-indigo-500"
                 >
                   {rfp?.parsed_sections?.map((sec: any) => (
@@ -552,6 +572,42 @@ export default function ProposalWorkspacePage() {
                 </div>
               </div>
 
+              {/* Sources the active section was written from */}
+              {activeCitations.length > 0 && (
+                <div className="bg-[#030509] border border-slate-900 p-5 rounded-xl space-y-3 shadow-sm">
+                  <div>
+                    <h4 className="text-xs font-bold text-white flex items-center gap-1.5">
+                      <BookOpen className="w-4 h-4 text-indigo-400" />
+                      <span>Sources ({activeCitations.length})</span>
+                    </h4>
+                    <p className="text-[10px] text-slate-500 mt-0.5 leading-relaxed">
+                      Knowledge base passages this draft was written from. Numbers match the [n] markers in the text.
+                    </p>
+                  </div>
+                  <ol className="space-y-2">
+                    {activeCitations.map((citation) => (
+                      <li
+                        key={citation.chunk_id || citation.index}
+                        className="flex gap-3 bg-black/45 border border-slate-900/60 rounded-lg p-3"
+                      >
+                        <span className="text-[10px] font-mono font-bold text-indigo-300 shrink-0">[{citation.index}]</span>
+                        <div className="min-w-0 space-y-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-[11px] font-bold text-white break-all">{citation.title}</span>
+                            {citation.category && (
+                              <span className="text-[9px] font-mono uppercase tracking-wide text-slate-400 border border-slate-800 rounded px-1.5 py-0.5">
+                                {citation.category.replace(/_/g, " ")}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-[10px] text-slate-400 leading-relaxed">{citation.snippet}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+
               {/* RAG prompts */}
               <div className="bg-[#030509] border border-slate-900 p-5 rounded-xl space-y-4 shadow-sm">
                 <div>
@@ -582,10 +638,10 @@ export default function ProposalWorkspacePage() {
                   {generating ? (
                     <>
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                      <span>Writing response sections using Mistral...</span>
+                      <span>Writing response section...</span>
                     </>
                   ) : (
-                    <span>Generate Response Draft (Mistral RAG)</span>
+                    <span>Generate Response Draft (RAG)</span>
                   )}
                 </button>
               </div>
